@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgroSmart CV — informação prática para apoiar o cultivo em São Domingos." />
+  <title>AgroSmart CV | Cultivar com conhecimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AgroSmart início"><span class="brand-mark">a</span><span>Agro<span>Smart</span><small>CV</small></span></a>
+    <!-- Links principais do site. No telemóvel, este menu abre pelo botão ☰. -->
+    <nav id="mainNavigation" aria-label="Navegação principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#consulta">Guias de cultivo</a>
+      <a href="#videos">Aprende em vídeo</a>
+      <a href="#sobre">Sobre o projeto</a>
+    </nav>
+    <a class="nav-cta" href="#consulta">Consultar guia <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNavigation">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> AGRICULTURA • CABO VERDE</div>
+        <h1>Cultivar melhor começa com <em>informação.</em></h1>
+        <p>Orientações simples e práticas para apoiar agricultores na preparação, plantio e cuidado das suas culturas.</p>
+        <div class="hero-actions"><a class="button primary" href="#consulta">Explorar guias <span>→</span></a><a class="text-link" href="#como-funciona">Descobrir como funciona <span>↓</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>🌱</i><i>🌾</i><i>🥬</i></div><span>Conhecimento agrícola mais acessível<br><b>Começamos por São Domingos</b></span></div>
+      </div>
+      <!-- O vídeo enviado para o projeto substitui a ilustração anterior. -->
+      <div class="hero-art hero-video-wrap">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+               poster="" aria-label="Vista aérea de São Domingos, Cabo Verde">
+          <source src="videos/sao-domingos-drone.mp4" type="video/mp4">
+          O teu navegador não suporta a reprodução deste vídeo.
+        </video>
+        <div class="video-shade" aria-hidden="true"></div>
+        
+        <div class="floating-note">
+        </div>
+        <div class="art-label label-bottom">AGROSMART <span>—</span> CV</div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div><b>03</b><span>culturas-piloto</span></div><div><b>01</b><span>município inicial</span></div><div><b>100%</b><span>foco em informação prática</span></div>
+      <p>Uma experiência simples, pensada para o contexto agrícola local.</p>
+    </section>
+
+    <section class="section how-section" id="como-funciona">
+      <div class="section-heading"><div><div class="eyebrow">SIMPLES E DIRETO</div><h2>Da escolha ao <em>cultivo.</em></h2></div><p>Encontra informação organizada para compreender os cuidados essenciais de cada cultura.</p></div>
+      <div class="steps-overview">
+        <article><span class="step-no">01</span><div class="step-icon">📍</div><h3>Escolhe a localidade</h3><p>Começa pela zona onde pretendes cultivar.</p></article>
+        <article><span class="step-no">02</span><div class="step-icon">🌱</div><h3>Seleciona a cultura</h3><p>Consulta os guias disponíveis para cada cultura-piloto.</p></article>
+        <article><span class="step-no">03</span><div class="step-icon">📖</div><h3>Segue o guia</h3><p>Consulta época, rega e etapas ilustradas de cultivo.</p></article>
+      </div>
+    </section>
+
+    <section class="consult-section" id="consulta">
+      <div class="consult-intro"><div class="eyebrow light">BIBLIOTECA DE CULTIVO</div><h2>O que vais <em>cultivar?</em></h2><p>Seleciona a localidade e a cultura para consultar o guia correspondente.</p>
+        <div class="locality-card"><span>📍</span><div><small>ÁREA-PILOTO</small><b>Várzea da Igreja · São Domingos</b></div><span class="pilot-tag">PoC</span></div>
+      </div>
+      <div class="finder-card">
+        <div class="finder-title"><div><span class="finder-icon">⌕</span><h3>Encontra o teu guia</h3></div><span class="live-status"><i></i> Base de dados ativa</span></div>
+        <form id="searchForm">
+          <label for="localitySelect">Localidade</label>
+          <div class="select-wrap"><span>📍</span><select id="localitySelect" required><option value="">A carregar localidades...</option></select><b>⌄</b></div>
+          <label>Escolhe uma cultura</label>
+          <div class="crop-options" id="cropOptions"><div class="loading">A carregar culturas...</div></div>
+          <input type="hidden" id="cropSelect" required>
+          <button class="button primary full" type="submit">Ver guia de cultivo <span>→</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="guide-section hidden" id="guideSection">
+      <div class="guide-top"><div><div class="eyebrow">GUIA DE CULTIVO</div><h2 id="guideTitle">Guia da cultura</h2><p id="guideSubtitle"></p></div><button class="outline-button" id="printButton">Imprimir guia ↗</button></div>
+      <div class="guide-grid">
+        <article class="guide-highlight"><span class="guide-emoji" id="guideEmoji">🌱</span><small>ÉPOCA DE PLANTIO</small><h3 id="plantingPeriod"></h3><p>Confirma sempre o calendário com os serviços agrícolas locais.</p></article>
+        <article class="info-card"><div class="info-icon water">💧</div><small>ORIENTAÇÃO DE REGA</small><p id="wateringText"></p></article>
+        <article class="info-card"><div class="info-icon soil">🪴</div><small>PREPARAÇÃO DO SOLO</small><p id="soilText"></p></article>
+        <article class="info-card"><div class="info-icon care">🌿</div><small>CUIDADOS</small><p id="careText"></p></article>
+      </div>
+      <div class="visual-guide-heading"><div><div class="eyebrow">PASSO A PASSO</div><h2>Etapas do cultivo</h2></div><span>Guia visual ilustrado</span></div>
+      <div class="visual-steps" id="visualSteps"></div>
+      <div class="notice"><span>ⓘ</span><p id="sourceNote">As orientações são informativas e devem ser confirmadas com técnicos agrícolas locais.</p></div>
+    </section>
+
+    <section class="crops-section">
+      <div class="section-heading"><div><div class="eyebrow">AS NOSSAS CULTURAS-PILOTO</div><h2>Três culturas. Um <em>começo.</em></h2></div><p>O AgroSmart começa com um âmbito delimitado para testar a utilidade e clareza da informação.</p></div>
+      <div class="crop-showcase">
+        <article class="crop-card tomato"><div class="crop-art">🍅</div><div><small>01 / HORTÍCOLA</small><h3>Tomate</h3><p>Informação sobre preparação, rega e acompanhamento da cultura.</p></div><span>01</span></article>
+        <article class="crop-card corn"><div class="crop-art">🌽</div><div><small>02 / CEREAL</small><h3>Milho</h3><p>Orientações para as fases importantes do desenvolvimento.</p></div><span>02</span></article>
+        <article class="crop-card beans"><div class="crop-art">🫘</div><div><small>03 / LEGUMINOSA</small><h3>Feijão</h3><p>Cuidados essenciais desde a sementeira até à colheita.</p></div><span>03</span></article>
+      </div>
+    </section>
+
+
+    <!-- Biblioteca audiovisual: os vídeos são incorporados do YouTube. -->
+    <section class="videos-section" id="videos">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">APRENDER NA PRÁTICA</div>
+          <h2>Aprende em <em>vídeo.</em></h2>
+        </div>
+        <p>Vídeos de apoio para conhecer algumas etapas do cultivo. Confirma sempre se as técnicas se adequam às condições da tua localidade.</p>
+      </div>
+
+      <div class="video-library">
+        <article class="learning-video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/xvOojv5d3Zk"
+                    title="Como plantar tomate em casa — passo a passo"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="video-card-content">
+            <span class="video-category">01 · HORTÍCOLA</span>
+            <h3>Como plantar tomate</h3>
+            <p>Aprende sobre a preparação das sementes, o plantio e os primeiros cuidados com o tomateiro.</p>
+            <a href="https://www.youtube.com/watch?v=xvOojv5d3Zk" target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="learning-video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/x-dY-si_99o"
+                    title="Como plantar milho — passo a passo"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="video-card-content">
+            <span class="video-category">02 · CEREAL</span>
+            <h3>Como plantar milho</h3>
+            <p>Uma demonstração prática das etapas iniciais da plantação de milho.</p>
+            <a href="https://www.youtube.com/watch?v=x-dY-si_99o" target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="learning-video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/eK-Dn2zyjF4"
+                    title="Como plantar feijão — passo a passo"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+          </div>
+          <div class="video-card-content">
+            <span class="video-category">03 · LEGUMINOSA</span>
+            <h3>Como plantar feijão</h3>
+            <p>Vê uma explicação prática sobre a sementeira e o cultivo de feijão.</p>
+            <a href="https://www.youtube.com/watch?v=eK-Dn2zyjF4" target="_blank" rel="noopener noreferrer">Abrir vídeo no YouTube <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="video-disclaimer">Os vídeos são conteúdos externos de caráter educativo. As variedades, épocas de plantio, rega e outras práticas devem ser ajustadas ao clima e ao solo de São Domingos, com apoio técnico local.</p>
+    </section>
+
+    <section class="about-band" id="sobre"><div class="about-symbol">a.</div><div><div class="eyebrow light">SOBRE O AGROSMART</div><h2>Tecnologia ao serviço de quem <em>cultiva.</em></h2><p>O AgroSmart CV é uma prova de conceito académica que procura tornar a informação agrícola mais simples, visual e acessível, com atenção à realidade de São Domingos.</p></div><div class="about-side"><span>PROJETO LPM2</span><b>Flávio Barbosa<br>Rafael semedo </b><small>Universidade de Cabo Verde</small></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">a</span><span>Agro<span>Smart</span><small>CV</small></span></a><p>Informação que ajuda a cultivar melhor.</p><span>© 2026 AgroSmart CV · Projeto académico</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
